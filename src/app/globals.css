@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body {
+  background: #070b14;
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* glassmorphism util */
+.glass {
+  background: rgba(17, 24, 39, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+.glass-strong {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+/* fundo com brilho e grid */
+.hero-bg {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(34, 211, 238, 0.14), transparent 70%),
+    radial-gradient(40% 40% at 85% 20%, rgba(129, 140, 248, 0.12), transparent 70%),
+    #070b14;
+}
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, #22d3ee, #818cf8 60%, #e879f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.2); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ===== Site (home): desenho azul-marinho + laranja, fonte Poppins ===== */
+@font-face { font-family: "Poppins"; font-weight: 300; font-display: swap; src: url("/fonts/Poppins-300.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("/fonts/Poppins-400.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("/fonts/Poppins-500.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("/fonts/Poppins-600.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; font-display: swap; src: url("/fonts/Poppins-700.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 800; font-display: swap; src: url("/fonts/Poppins-800.woff2") format("woff2"); }
+.sc { --sc-navy: #1F2537; --sc-navy2: #161B2A; --sc-orange: #F04A16; background: #fff; color: #6E6E6E; font-family: "Poppins", sans-serif; }
+.sc .sc-title { color: #2B2F3A; }
+.sc h1, .sc h2, .sc h3, .sc .sc-head { font-family: "Poppins", var(--font-sans), sans-serif; }
+.sc .sc-wrap { max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+.sc .sc-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; padding: .85rem 1.7rem; font-family: "Poppins", sans-serif; font-weight: 600; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; transition: background-color .15s, color .15s, transform .15s; }
+.sc .sc-btn:active { transform: scale(.98); }
+.sc .sc-btn-orange { background: var(--sc-orange); color: #fff; }
+.sc .sc-btn-orange:hover { background: #d63c0c; }
+.sc .sc-btn-line { border: 2px solid rgba(255,255,255,.85); color: #fff; }
+.sc .sc-btn-line:hover { background: #fff; color: var(--sc-navy); }
+.sc .sc-rule { display: block; width: 56px; height: 3px; border-radius: 3px; background: var(--sc-orange); }
+.sc .sc-bubble { position: absolute; border-radius: 999px; background: rgba(255,255,255,.05); pointer-events: none; }
+
+.sc .sc-btn-sq { border-radius: 3px; padding: 1rem 1.9rem; }
+.sc .sc-top a, .sc .sc-top span { color: var(--sc-orange); }
+.sc .sc-nav a { position: relative; }
+.sc .sc-nav a.is-active::before { content: ""; position: absolute; left: -12px; top: 50%; width: 2px; height: 16px; margin-top: -8px; background: var(--sc-orange); }
+.sc .sc-field { width: 100%; background: #fff; border: 1px solid #ececec; padding: 1rem 1.1rem; font-size: .95rem; color: #2B2F3A; outline: none; }
+.sc .sc-field:focus { border-color: var(--sc-orange); }
+.sc .sc-pattern { background-color: #57A6CF; background-image: radial-gradient(rgba(255,255,255,.14) 1.5px, transparent 1.6px), radial-gradient(rgba(255,255,255,.08) 1px, transparent 1.1px); background-size: 34px 34px, 17px 17px; background-position: 0 0, 8px 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sc .sc-float { animation: sc-float 6s ease-in-out infinite; }
+  .sc .sc-float-slow { animation: sc-float 9s ease-in-out infinite; }
+  .sc .sc-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .sc .sc-reveal.is-in { opacity: 1; transform: none; }
+}
+@keyframes sc-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
