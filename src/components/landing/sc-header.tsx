@@ -60,7 +60,7 @@ export function ScHeader() {
           <Link href="/" aria-label="AuditSEO, página inicial"><Logo size={solid ? 30 : 36} /></Link>
           <nav className="sc-nav hidden items-center gap-9 text-[14px] font-semibold uppercase tracking-[0.06em] text-white lg:flex" aria-label="Seções">
             {LINKS.map((l) => (
-              <a key={l.href} href={l.href} className={`transition-colors hover:text-[#F04A16] ${active === l.href ? "is-active" : ""}`}>{l.label}</a>
+              <a key={l.href} href={"/" + l.href} className={`transition-colors hover:text-[#F04A16] ${active === l.href ? "is-active" : ""}`}>{l.label}</a>
             ))}
           </nav>
           <div className="flex items-center gap-3">
@@ -82,7 +82,7 @@ export function ScHeader() {
           </div>
           <nav className="mt-12 flex flex-col gap-7">
             {LINKS.map((l) => (
-              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-[Poppins] text-3xl font-semibold text-white">{l.label}</a>
+              <a key={l.href} href={"/" + l.href} onClick={() => setOpen(false)} className="font-[Poppins] text-3xl font-semibold text-white">{l.label}</a>
             ))}
           </nav>
           <Link href="/login" onClick={() => setOpen(false)} className="sc-btn sc-btn-orange mt-auto !py-4 !text-base">Entrar</Link>

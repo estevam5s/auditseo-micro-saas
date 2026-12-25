@@ -1,58 +1,471 @@
-// Conteúdo legal genérico e alinhado à LGPD (Lei 13.709/2018), reutilizado nas páginas
-// /legal/termos, /legal/privacidade, /legal/cookies e /legal/lgpd.
-export const APP_NAME = "AuditSEO";
-export const CONTACT_EMAIL = "contato@auditseo.com.br";
+export type Secao = { h: string; p?: string[]; l?: string[] };
+export type DocLegal = { slug: string; titulo: string; resumo: string; secoes: Secao[] };
 
-export type LegalDoc = { title: string; updated: string; sections: { h: string; p: string[] }[] };
+/** Mudou o texto? Atualize as duas datas. */
+export const LEGAL_DATA = '25 de dezembro de 2026';
+export const LEGAL_ISO = '2026-12-25';
+/** Endereço medido pelo Portal de Sistemas para o quadro do SLA. */
+export const LEGAL_URL = 'https://seo.sysresearch.com.br';
 
-const updated = "8 de julho de 2026";
+/** Os textos descrevem o que o código faz hoje. Mudou cookie, login ou fornecedor, mude aqui também. */
+export const LEGAL: DocLegal[] = [
+  {
+    slug: "termos",
+    titulo: "Termos de Uso",
+    resumo: "O que você pode e não pode fazer, e o que esperar do sistema.",
+    secoes: [
+      {
+        h: "1. O que é",
+        p: [
+          "O AuditSEO abre a página que você informa, como um buscador faria, e entrega uma nota, os problemas e a ordem de correção.",
+          "Ele só lê o que é público no site auditado. Não altera nada nele."
+        ]
+      },
+      {
+        h: "2. Quem pode usar",
+        p: [
+          "As páginas públicas são abertas a todos. O cadastro pelo site está fechado: quem já tem conta entra pela tela de login. A auditoria grátis da página inicial funciona sem conta.",
+          "Quem tem acesso responde pela própria senha e avisa se desconfiar de uso por outra pessoa."
+        ]
+      },
+      {
+        h: "3. O que não pode",
+        p: [
+          "Tentar entrar sem autorização, testar senhas, derrubar o serviço ou procurar falhas sem combinar antes. Se achou uma falha, avise pelo formulário de contato.",
+          "Auditar em massa sites de terceiros para sobrecarregar o servidor deles ou procurar falhas para explorar.",
+          "Copiar telas, textos ou marca para se passar pelo sistema."
+        ]
+      },
+      {
+        h: "4. Limites",
+        p: [
+          "A nota segue critérios próprios e não garante posição no Google.",
+          "O sistema é oferecido como está. O responsável responde por danos causados por dolo ou culpa e nos casos em que a lei não permite afastar a responsabilidade, inclusive o Código de Defesa do Consumidor quando ele se aplicar."
+        ]
+      },
+      {
+        h: "5. Preço",
+        p: [
+          "Os preços estão em [Planos](/#precos). Os planos pagos por mês ou por ano têm 7 dias de teste antes da primeira cobrança.",
+          "Quem contrata pela internet pode desistir em até 7 dias e receber o valor de volta (Código de Defesa do Consumidor, art. 49). Cancelar interrompe as cobranças seguintes, e o acesso segue até o fim do período pago."
+        ]
+      },
+      {
+        h: "6. Mudanças, lei e foro",
+        p: [
+          "Se estes termos mudarem, a data no topo da página muda junto.",
+          "Vale a lei brasileira. O foro é o da comarca de Florianópolis, Santa Catarina, sem tirar do consumidor o direito de usar o foro da própria cidade."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "privacidade",
+    titulo: "Política de Privacidade",
+    resumo: "Quais dados são tratados, para quê e com quem.",
+    secoes: [
+      {
+        h: "1. Quem é responsável",
+        p: [
+          "O sistema é feito e mantido por Estevam Souza, desenvolvedor, pessoa física, no Brasil. Fale por aqui: [formulário de contato](https://www.estevamsouza.com.br/contact). Ele é o controlador dos dados de visita, de contato, de conta e de cobrança.",
+          "Para os dados que cada cliente guarda sobre outras pessoas (domínios auditados e dados que apareçam nas páginas deles), quem decide é o cliente (controlador), e Estevam Souza só trata os dados em nome dele (operador)."
+        ]
+      },
+      {
+        h: "2. Dados de quem visita o site",
+        p: [
+          "Base legal: legítimo interesse em manter o site seguro e responder quem escreve (LGPD, art. 7º, IX)."
+        ],
+        l: [
+          "Auditoria grátis: o endereço auditado e o IP de quem pede, para limitar abuso.",
+          "Conversa do chat: o que você escrever, para responder e retomar o assunto.",
+          "Registro técnico do servidor: IP, horário e endereço pedido, para segurança e para resolver defeitos."
+        ]
+      },
+      {
+        h: "3. Dados de quem entra no sistema",
+        l: [
+          "Conta: nome, e-mail e senha (só o resumo, no serviço de login).",
+          "Uso: domínios, auditorias, relatórios e quantidade usada no mês.",
+          "Assinatura: plano, situação e identificação do pagamento na Stripe."
+        ]
+      },
+      {
+        h: "4. Com quem os dados passam",
+        p: [
+          "Nada é vendido nem usado para anúncio de terceiros. Pode haver entrega por ordem judicial."
+        ],
+        l: [
+          "Vercel, Estados Unidos: hospeda as páginas e as rotas do sistema e registra os pedidos recebidos.",
+          "Supabase, Estados Unidos: banco de dados, arquivos e logins.",
+          "Stripe, Estados Unidos e Irlanda: pagamento das assinaturas. O número do cartão é digitado na página dela e não passa por este sistema.",
+          "Cloudflare, Estados Unidos: verificação contra robôs na tela de entrada (Turnstile).",
+          "Google, Estados Unidos: entrada com a conta Google, para quem escolhe esse botão.",
+          "Upstash, Estados Unidos: contador que limita tentativas por IP, quando ligado.",
+          "Provedor de e-mail: entrega os avisos da conta e as mensagens dos formulários.",
+          "Contabo, empresa da Alemanha: servidor próprio onde fica o atendimento pelo chat do site (Chatwoot)."
+        ]
+      },
+      {
+        h: "5. Fora do Brasil",
+        p: [
+          "Parte desses fornecedores fica fora do Brasil, e a transferência segue os contratos de tratamento de dados que cada um oferece (LGPD, arts. 33 a 36)."
+        ]
+      },
+      {
+        h: "6. Por quanto tempo",
+        p: [
+          "Os prazos estão na [Política de Retenção e Descarte](/legal/retencao)."
+        ]
+      },
+      {
+        h: "7. Seus direitos",
+        p: [
+          "Você pode pedir confirmação, acesso, correção, cópia ou eliminação dos seus dados, e se opor ao tratamento, pelo [formulário de contato](https://www.estevamsouza.com.br/contact). A resposta sai em até 15 dias. Se não ficar satisfeito, procure a [ANPD](https://www.gov.br/anpd)."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "cookies",
+    titulo: "Política de Cookies",
+    resumo: "O que fica guardado no seu navegador.",
+    secoes: [
+      {
+        h: "1. Visitando o site",
+        p: [
+          "Visitar as páginas públicas não grava cookie de anúncio nem de medição."
+        ],
+        l: [
+          "A resposta ao aviso de cookies fica guardada no navegador para o aviso não voltar.",
+          "Código da conversa do chat, só se você abrir o chat."
+        ]
+      },
+      {
+        h: "2. Entrando no sistema",
+        p: [
+          "São dados necessários ou de preferência sua. Nenhum serve para publicidade."
+        ],
+        l: [
+          "Sessão do login.",
+          "Tema e jeito de ver o painel."
+        ]
+      },
+      {
+        h: "3. De outras empresas",
+        l: [
+          "Stripe: grava os dela na página de pagamento.",
+          "Cloudflare: a verificação contra robôs da tela de entrada pode gravar um cookie próprio.",
+          "Google: só se você entrar com a conta Google."
+        ]
+      },
+      {
+        h: "4. Como apagar",
+        p: [
+          "Limpe os dados do site nas configurações do navegador. Quem estiver conectado precisará entrar de novo."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "lgpd",
+    titulo: "LGPD: como cumprimos",
+    resumo: "Como a Lei Geral de Proteção de Dados é seguida na prática.",
+    secoes: [
+      {
+        h: "1. Papéis",
+        p: [
+          "O sistema é feito e mantido por Estevam Souza, desenvolvedor, pessoa física, no Brasil. Fale por aqui: [formulário de contato](https://www.estevamsouza.com.br/contact). Ele é o controlador dos dados de visita, de contato, de conta e de cobrança.",
+          "Para os dados que cada cliente guarda sobre outras pessoas (domínios auditados e dados que apareçam nas páginas deles), quem decide é o cliente (controlador), e Estevam Souza só trata os dados em nome dele (operador)."
+        ]
+      },
+      {
+        h: "2. Princípios na prática",
+        l: [
+          "Necessidade: a auditoria lê só páginas públicas.",
+          "Necessidade: o número do cartão nunca passa pelo sistema.",
+          "Transparência: estas páginas dizem o que é tratado e onde fica.",
+          "Segurança: medidas descritas na [Política de Segurança da Informação](/legal/seguranca-informacao)."
+        ]
+      },
+      {
+        h: "3. Bases legais usadas",
+        l: [
+          "Execução do serviço: manter conectado quem tem acesso e guardar o que a pessoa lança.",
+          "Legítimo interesse: segurança, combate a abuso e resposta a quem escreve.",
+          "Execução do contrato e obrigação legal: cobrança da assinatura e documentos fiscais.",
+          "Legítimo interesse de quem audita o próprio site ou o de um cliente que autorizou."
+        ]
+      },
+      {
+        h: "4. Fornecedores que tratam dados",
+        l: [
+          "Vercel, Estados Unidos: hospeda as páginas e as rotas do sistema e registra os pedidos recebidos.",
+          "Supabase, Estados Unidos: banco de dados, arquivos e logins.",
+          "Stripe, Estados Unidos e Irlanda: pagamento das assinaturas. O número do cartão é digitado na página dela e não passa por este sistema.",
+          "Cloudflare, Estados Unidos: verificação contra robôs na tela de entrada (Turnstile).",
+          "Google, Estados Unidos: entrada com a conta Google, para quem escolhe esse botão.",
+          "Upstash, Estados Unidos: contador que limita tentativas por IP, quando ligado.",
+          "Provedor de e-mail: entrega os avisos da conta e as mensagens dos formulários.",
+          "Contabo, empresa da Alemanha: servidor próprio onde fica o atendimento pelo chat do site (Chatwoot)."
+        ]
+      },
+      {
+        h: "5. Pedidos sobre dados pessoais",
+        p: [
+          "Estevam Souza recebe os pedidos pelo [formulário de contato](https://www.estevamsouza.com.br/contact). Diga qual sistema e qual pedido; não mande senha nem documento na primeira mensagem.",
+          "A resposta sai em até 15 dias."
+        ]
+      },
+      {
+        h: "6. Incidente",
+        p: [
+          "Se um incidente puder causar risco ou dano relevante, a ANPD e as pessoas afetadas são avisadas em até 3 dias úteis, como pede a Resolução CD/ANPD nº 15/2024."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "licenca",
+    titulo: "Licença de Uso do Software",
+    resumo: "O que a licença permite.",
+    secoes: [
+      {
+        h: "1. De quem é",
+        p: [
+          "O código, as telas e a marca do AuditSEO são de Estevam Souza, com todos os direitos reservados (Leis 9.609/1998 e 9.610/1998). O código não é aberto."
+        ]
+      },
+      {
+        h: "2. O que quem tem acesso pode fazer",
+        p: [
+          "Usar o sistema para a finalidade dele, enquanto o acesso estiver liberado. A licença é pessoal, sem exclusividade e não pode ser repassada.",
+          "Os dados lançados continuam sendo de quem os lançou."
+        ]
+      },
+      {
+        h: "3. O que não pode",
+        p: [
+          "Copiar, vender, alugar, publicar o código ou criar um produto derivado sem autorização por escrito. A engenharia reversa só é permitida nos casos previstos em lei."
+        ]
+      },
+      {
+        h: "4. Partes de terceiros",
+        p: [
+          "Bibliotecas de código aberto usadas no sistema continuam com as licenças delas."
+        ]
+      },
+      {
+        h: "5. Fim da licença",
+        p: [
+          "O acesso termina quando você encerra a conta ou quando estas regras são descumpridas."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "dados",
+    titulo: "Acordo de Tratamento de Dados (operador)",
+    resumo: "Regras para tratar dados em nome de quem usa o AuditSEO.",
+    secoes: [
+      {
+        h: "1. Quando vale",
+        p: [
+          "Vale para os dados de outras pessoas que cada cliente guarda no sistema: domínios auditados e dados que apareçam nas páginas deles."
+        ]
+      },
+      {
+        h: "2. Papéis",
+        p: [
+          "O cliente é o controlador: decide quais dados entram e por quê. Estevam Souza é o operador: trata os dados só para prestar o serviço e seguindo as instruções recebidas (LGPD, art. 39)."
+        ]
+      },
+      {
+        h: "3. Obrigações do operador",
+        l: [
+          "Usar os dados só para a finalidade combinada.",
+          "Manter sigilo e dar acesso só a quem precisa.",
+          "Aplicar as medidas da [Política de Segurança da Informação](/legal/seguranca-informacao).",
+          "Avisar o controlador em até 48 horas depois de confirmar um incidente com os dados dele.",
+          "Ajudar o controlador a responder pedidos de titulares e da ANPD."
+        ]
+      },
+      {
+        h: "4. Suboperadores",
+        p: [
+          "Um fornecedor novo é informado nesta página antes de começar a tratar os dados."
+        ],
+        l: [
+          "Vercel, Estados Unidos: hospeda as páginas e as rotas do sistema e registra os pedidos recebidos.",
+          "Supabase, Estados Unidos: banco de dados, arquivos e logins.",
+          "Stripe, Estados Unidos e Irlanda: pagamento das assinaturas. O número do cartão é digitado na página dela e não passa por este sistema.",
+          "Cloudflare, Estados Unidos: verificação contra robôs na tela de entrada (Turnstile).",
+          "Google, Estados Unidos: entrada com a conta Google, para quem escolhe esse botão.",
+          "Upstash, Estados Unidos: contador que limita tentativas por IP, quando ligado.",
+          "Provedor de e-mail: entrega os avisos da conta e as mensagens dos formulários.",
+          "Contabo, empresa da Alemanha: servidor próprio onde fica o atendimento pelo chat do site (Chatwoot)."
+        ]
+      },
+      {
+        h: "5. Obrigações do controlador",
+        p: [
+          "Ter base legal para os dados, informar as pessoas, manter a lista de acessos em dia e não lançar dado sensível que o sistema não peça."
+        ]
+      },
+      {
+        h: "6. Fim do serviço",
+        p: [
+          "Os dados são devolvidos ou apagados em até 30 dias depois do pedido, salvo o que a lei mandar guardar."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "retencao",
+    titulo: "Política de Retenção e Descarte de Dados",
+    resumo: "Por quanto tempo cada dado fica e como é apagado.",
+    secoes: [
+      {
+        h: "1. Prazos",
+        l: [
+          "Domínios, auditorias e relatórios: enquanto a conta existir.",
+          "Mensagens do chat: até serem apagadas pelo responsável ou a pedido.",
+          "Contador de tentativas por IP: some sozinho quando o prazo dele acaba.",
+          "Dados da assinatura: pelo prazo fiscal, na Stripe."
+        ]
+      },
+      {
+        h: "2. Como é apagado",
+        p: [
+          "O que tem prazo automático some sozinho. O resto é apagado do banco por você, pelo painel, ou pelo responsável, a seu pedido."
+        ]
+      },
+      {
+        h: "3. Cópias de segurança",
+        p: [
+          "Um dado apagado pode continuar em uma cópia de segurança até ela ser substituída. Se a cópia for restaurada, a exclusão é refeita."
+        ]
+      },
+      {
+        h: "4. Quando não apagamos na hora",
+        p: [
+          "Quando a lei manda guardar, como nos documentos fiscais, ou quando o dado é prova em uma disputa."
+        ]
+      },
+      {
+        h: "5. Como pedir",
+        p: [
+          "Pelo [formulário de contato](https://www.estevamsouza.com.br/contact), com resposta em até 15 dias."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "sla",
+    titulo: "Acordo de Nível de Serviço (SLA)",
+    resumo: "A meta de disponibilidade, os números medidos e o atendimento.",
+    secoes: [
+      {
+        h: "1. O que este acordo cobre",
+        p: [
+          "O endereço público do AuditSEO e as telas que ele abre."
+        ]
+      },
+      {
+        h: "2. Meta e medição",
+        p: [
+          "A meta é ficar no ar 99,5% do tempo. Uma checagem externa abre o endereço a cada 5 minutos; se falhar, tenta até três vezes antes de contar como queda. O resultado dos últimos 30 dias aparece no quadro desta página.",
+          "É uma meta, não uma garantia: não há crédito nem multa por parada."
+        ]
+      },
+      {
+        h: "3. Atendimento",
+        p: [
+          "Canal: [formulário de contato](https://www.estevamsouza.com.br/contact)."
+        ],
+        l: [
+          "Falha de segurança ou suspeita de vazamento: tratada antes de tudo.",
+          "Sistema fora do ar: correção no mesmo dia, sempre que possível.",
+          "Defeito que não impede o uso e sugestão: sem prazo fixo."
+        ]
+      },
+      {
+        h: "4. Manutenção",
+        p: [
+          "Uma atualização troca a versão no ar sem parar o sistema na maior parte das vezes. Pode haver alguns segundos de falha, sem aviso."
+        ]
+      },
+      {
+        h: "5. Fora deste acordo",
+        p: [
+          "Internet de quem acessa e parada de fornecedores: Vercel, Supabase, Stripe, Cloudflare, Google, Upstash, provedor de e-mail, Contabo."
+        ]
+      },
+      {
+        h: "6. Prazos contratados",
+        p: [
+          "Quem precisar de prazo garantido precisa de um contrato próprio, por escrito."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "seguranca-informacao",
+    titulo: "Política de Segurança da Informação",
+    resumo: "Como o sistema e os dados são protegidos.",
+    secoes: [
+      {
+        h: "1. Objetivo",
+        p: [
+          "Proteger a confidencialidade, a integridade e a disponibilidade das informações, com medidas proporcionais ao risco de cada dado."
+        ]
+      },
+      {
+        h: "2. Medidas em vigor",
+        l: [
+          "Cada conta só enxerga os próprios registros. A regra fica no banco de dados, não só na tela.",
+          "Verificação contra robôs na tela de entrada.",
+          "Limite de tentativas por endereço de internet nas rotas sensíveis.",
+          "Aviso de pagamento da Stripe aceito só com assinatura válida.",
+          "HTTPS em todos os endereços, com HSTS, e política de conteúdo (CSP) que recusa origens desconhecidas."
+        ]
+      },
+      {
+        h: "3. Acesso",
+        p: [
+          "Cada pessoa tem só o acesso de que precisa.",
+          "Chaves que dão acesso total ao banco ficam só no servidor, nunca no navegador."
+        ]
+      },
+      {
+        h: "4. Mudanças no sistema",
+        p: [
+          "O código fica em repositório com histórico, o que permite republicar a versão anterior se uma atualização falhar."
+        ]
+      },
+      {
+        h: "5. Incidentes",
+        l: [
+          "Conter: tirar o acesso e trocar as chaves afetadas.",
+          "Investigar pelos registros disponíveis.",
+          "Corrigir e registrar a causa.",
+          "Avisar a ANPD e as pessoas afetadas quando houver risco ou dano relevante."
+        ]
+      },
+      {
+        h: "6. Achou uma falha?",
+        p: [
+          "Avise pelo [formulário de contato](https://www.estevamsouza.com.br/contact), sem publicar antes. Não acesse dados de outras pessoas nem derrube o serviço para provar."
+        ]
+      },
+      {
+        h: "7. Revisão",
+        p: [
+          "Esta política é revista uma vez por ano e depois de qualquer incidente relevante."
+        ]
+      }
+    ]
+  }
+];
 
-export const LEGAL: Record<string, LegalDoc> = {
-  termos: {
-    title: "Termos de Uso",
-    updated,
-    sections: [
-      { h: "1. Aceitação", p: [`Ao criar uma conta ou utilizar o ${APP_NAME}, você concorda com estes Termos de Uso e com a nossa Política de Privacidade. Se não concordar, não utilize o serviço.`] },
-      { h: "2. Descrição do serviço", p: [`O ${APP_NAME} é uma plataforma SaaS oferecida na modalidade de assinatura. O serviço é fornecido "no estado em que se encontra", com melhorias contínuas.`] },
-      { h: "3. Conta e responsabilidades", p: ["Você é responsável por manter a confidencialidade das suas credenciais e por toda atividade realizada na sua conta.", "É vedado o uso do serviço para fins ilícitos, violação de direitos de terceiros ou tentativa de comprometer a segurança da plataforma."] },
-      { h: "4. Planos, pagamento e reembolso", p: ["Assinaturas são cobradas de forma recorrente via Stripe. Você pode cancelar a qualquer momento; o acesso permanece até o fim do período pago.", "Reembolsos seguem a legislação aplicável e a política vigente de cada plano."] },
-      { h: "5. Propriedade intelectual", p: [`Todo o software, marca e conteúdo do ${APP_NAME} são protegidos. Os dados que você insere permanecem seus.`] },
-      { h: "6. Limitação de responsabilidade", p: ["Na máxima extensão permitida por lei, não nos responsabilizamos por danos indiretos decorrentes do uso ou da indisponibilidade do serviço."] },
-      { h: "7. Alterações e contato", p: [`Podemos atualizar estes termos; mudanças relevantes serão comunicadas. Dúvidas: ${CONTACT_EMAIL}.`] },
-    ],
-  },
-  privacidade: {
-    title: "Política de Privacidade",
-    updated,
-    sections: [
-      { h: "1. Controlador dos dados", p: [`O ${APP_NAME} é o controlador dos dados pessoais tratados na plataforma, nos termos da LGPD (Lei 13.709/2018).`] },
-      { h: "2. Dados que coletamos", p: ["Dados de cadastro (nome, e-mail), dados de uso e dados necessários à prestação do serviço. Pagamentos são processados pela Stripe; não armazenamos dados completos de cartão."] },
-      { h: "3. Finalidade e base legal", p: ["Tratamos dados para executar o contrato (prestação do serviço), cumprir obrigações legais e, com seu consentimento, para comunicações. Você pode revogar o consentimento a qualquer momento."] },
-      { h: "4. Compartilhamento", p: ["Compartilhamos dados apenas com operadores essenciais (ex.: infraestrutura, pagamento) sob contrato e com medidas de segurança adequadas. Não vendemos seus dados."] },
-      { h: "5. Segurança", p: ["Adotamos criptografia em trânsito (HTTPS/TLS), controle de acesso e isolamento por usuário (RLS). Nenhum sistema é 100% infalível, mas seguimos boas práticas de mercado."] },
-      { h: "6. Seus direitos (LGPD)", p: ["Você pode confirmar a existência de tratamento, acessar, corrigir, anonimizar, portar ou eliminar seus dados, e revogar consentimento. Basta nos contatar."] },
-      { h: "7. Retenção e contato", p: [`Mantemos os dados pelo tempo necessário às finalidades e obrigações legais. Encarregado/DPO: ${CONTACT_EMAIL}.`] },
-    ],
-  },
-  cookies: {
-    title: "Política de Cookies",
-    updated,
-    sections: [
-      { h: "1. O que são cookies", p: ["Cookies são pequenos arquivos armazenados no seu dispositivo para lembrar preferências e viabilizar funcionalidades."] },
-      { h: "2. Cookies que usamos", p: ["Essenciais: autenticação e segurança da sessão (necessários). Funcionais: preferências como tema. Analíticos: métricas agregadas de uso, quando aplicável."] },
-      { h: "3. Gerenciamento", p: ["Você pode bloquear ou apagar cookies nas configurações do navegador. Cookies essenciais são necessários para o funcionamento do serviço."] },
-      { h: "4. Consentimento", p: ["Cookies não essenciais só são usados mediante seu consentimento, que pode ser revisado a qualquer momento."] },
-    ],
-  },
-  lgpd: {
-    title: "LGPD — Conformidade",
-    updated,
-    sections: [
-      { h: "Compromisso com a LGPD", p: [`O ${APP_NAME} está comprometido com a Lei Geral de Proteção de Dados (Lei 13.709/2018), tratando dados pessoais de forma transparente, segura e com base legal adequada.`] },
-      { h: "Princípios aplicados", p: ["Finalidade, adequação, necessidade, transparência, segurança e prevenção — coletamos apenas o necessário e informamos claramente como os dados são usados."] },
-      { h: "Direitos do titular", p: ["Garantimos acesso, correção, portabilidade, eliminação e revogação de consentimento, conforme o art. 18 da LGPD."] },
-      { h: "Segurança e SSL", p: ["Todo o tráfego é protegido por SSL/TLS (HTTPS). Aplicamos controle de acesso, isolamento por usuário e boas práticas de segurança (OWASP)."] },
-      { h: "Encarregado (DPO)", p: [`Para exercer seus direitos ou tirar dúvidas sobre proteção de dados, contate o Encarregado: ${CONTACT_EMAIL}.`] },
-    ],
-  },
-};
+export const docLegal = (slug: string) => LEGAL.find((d) => d.slug === slug);

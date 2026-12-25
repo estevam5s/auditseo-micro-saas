@@ -9,8 +9,11 @@ import {
 } from "lucide-react";
 import { ScrollFX } from "@/components/landing/scroll-fx";
 import { ScHeader, ScEffects } from "@/components/landing/sc-header";
+import { ScFooter } from "@/components/landing/sc-footer";
 import { ScPricing } from "@/components/landing/sc-pricing";
 import { NetworkBg, RoundIcon, HeroArt, GearsArt, EmblemArt, BlockArt, MonitorArt, ReportArt } from "@/components/landing/sc-art";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 export const dynamic = "force-dynamic";
 
@@ -307,41 +310,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* RODAPÉ */}
-      <footer className="bg-[#222222] text-white/60">
-        <div className="sc-wrap grid gap-12 py-20 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.9fr_1.6fr]">
-          <div>
-            <h3 className="text-[20px] font-medium text-white">Sobre o AuditSEO</h3>
-            <p className="mt-8 max-w-sm text-[15px] leading-7">Auditoria técnica de SEO com relatórios profissionais e plano de ação, feita para agências, freelancers e donos de site.</p>
-            <div className="mt-6"><Logo size={36} /></div>
-          </div>
-          <div>
-            <h3 className="text-[20px] font-medium text-white">Conta e privacidade</h3>
-            <ul className="mt-8 space-y-4 text-[15px]">
-              <li className="flex items-center gap-3"><Lock className="h-4 w-4 text-[#F04A16]" /><Link href="/login" className="text-white hover:text-[#F04A16]">Entrar na conta</Link></li>
-              <li className="flex items-center gap-3"><ShieldCheck className="h-4 w-4 text-[#F04A16]" /><Link href="/legal/lgpd" className="text-white hover:text-[#F04A16]">LGPD</Link></li>
-              <li className="flex items-center gap-3"><FileText className="h-4 w-4 text-[#F04A16]" /><Link href="/legal/privacidade" className="text-white hover:text-[#F04A16]">Política de Privacidade</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-[20px] font-medium text-white">O que verificamos</h3>
-            <ul className="mt-8 grid gap-x-8 gap-y-4 text-[15px] sm:grid-cols-2">
-              {SERVICES.map((s) => (
-                <li key={s.t} className="flex items-center gap-3"><ChevronRight className="h-4 w-4 text-white/70" /><a href="#categorias" className="text-[#F04A16] hover:text-white">{s.t}</a></li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="bg-[#1A1A1A]">
-          <div className="sc-wrap flex flex-col gap-4 py-7 text-[14px] sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              <Link href="/legal/termos" className="hover:text-white">Termos de Uso</Link>
-              <Link href="/legal/cookies" className="hover:text-white">Política de Cookies</Link>
-            </div>
-            <p>© {new Date().getFullYear()} AuditSEO. Todos os direitos reservados.</p>
-          </div>
-        </div>
-      </footer>
+      <ScFooter />
     </div>
   );
 }

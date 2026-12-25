@@ -1,43 +1,19 @@
-import Link from "next/link";
-import { ArrowLeft, Lock, ShieldCheck } from "lucide-react";
-import { LEGAL, APP_NAME } from "@/lib/legal";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { DocumentoLegal } from '@/components/legal/documentos';
+import { LEGAL, docLegal } from '@/lib/legal';
+import { ScEffects, ScHeader } from "@/components/landing/sc-header";
+import { ScFooter } from "@/components/landing/sc-footer";
 
-export function generateStaticParams() {
-  return Object.keys(LEGAL).map((doc) => ({ doc }));
+type P = { params: Promise<{ doc: string }> };
+export const generateStaticParams = () => LEGAL.map((d) => ({ doc: d.slug }));
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const d = docLegal((await params).doc);
+  return d ? { title: d.titulo, description: d.resumo, alternates: { canonical: `/legal/${d.slug}` }, openGraph: { title: d.titulo, description: d.resumo, url: `/legal/${d.slug}`, type: 'article', images: ['/og.png'] } } : { title: 'Página não encontrada', robots: { index: false } };
 }
 
-export default async function LegalPage({ params }: { params: Promise<{ doc: string }> }) {
-  const { doc: key } = await params;
-  const doc = LEGAL[key];
-  return (
-    <main className="min-h-screen bg-bg text-txt">
-      <div className="mx-auto max-w-3xl px-6 py-16">
-        {!doc ? (
-          <p className="text-mut">Documento não encontrado.</p>
-        ) : (
-          <>
-            <Link href="/" className="inline-flex items-center gap-2 text-sm text-mut transition-colors hover:text-txt">
-              <ArrowLeft className="size-4" /> Voltar ao site
-            </Link>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <h1 className="text-3xl font-bold text-txt">{doc.title}</h1>
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-500"><Lock className="size-3" /> SSL Secured</span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-acc/30 bg-acc/10 text-acc px-2.5 py-1 text-xs font-semibold"><ShieldCheck className="size-3" /> LGPD Compliant</span>
-            </div>
-            <p className="mt-2 text-sm text-mut">{APP_NAME} · Atualizado em {doc.updated}</p>
-            <div className="mt-8 space-y-8">
-              {doc.sections.map((s) => (
-                <section key={s.h}>
-                  <h2 className="text-lg font-semibold text-txt">{s.h}</h2>
-                  {s.p.map((p, i) => (
-                    <p key={i} className="mt-2 text-sm leading-relaxed text-mut">{p}</p>
-                  ))}
-                </section>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-    </main>
-  );
+export default async function Pagina({ params }: P) {
+  const d = docLegal((await params).doc);
+  if (!d) notFound();
+  return <div className="sc min-h-screen overflow-x-clip"><ScEffects /><ScHeader /><div className="bg-[#1F2537] pb-12 pt-36 text-white sm:pt-44"><div className="sc-wrap"><h1 className="max-w-3xl font-[Poppins] text-[2.1rem] font-semibold leading-tight text-white sm:text-[3rem]">{d.titulo}</h1><p className="mt-4 max-w-2xl text-[17px] leading-8 text-white/80">{d.resumo}</p></div></div><DocumentoLegal d={d} /><ScFooter /></div>;
 }

@@ -5,9 +5,10 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 
 import ChatwootLoader from "./ChatwootLoader";
+import { DadosDoSite } from "@/components/legal/dados-do-site";
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
-const SITE = "https://seo-micro-saas.vercel.app";
+const SITE = "https://seo.sysresearch.com.br";
 const DESC = "Rastreie qualquer site, receba um SEO Score de 0 a 100 em 20 categorias, encontre links quebrados, problemas de meta tags e Core Web Vitals — com relatórios PDF white-label para agências.";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
   description: DESC,
   keywords: ["auditoria de SEO", "análise de SEO", "SEO técnico", "Core Web Vitals", "relatório de SEO", "SEO para agências"],
   manifest: "/manifest.webmanifest",
-  openGraph: { type: "website", locale: "pt_BR", url: SITE, siteName: "AuditSEO", title: "AuditSEO — Auditoria técnica de SEO", description: DESC, images: [{ url: `${SITE}/icon.png`, width: 1200, height: 630, alt: "AuditSEO" }] },
-  twitter: { card: "summary_large_image", title: "AuditSEO — Auditoria técnica de SEO", description: DESC, images: [`${SITE}/icon.png`] },
+  openGraph: { type: "website", locale: "pt_BR", url: SITE, siteName: "AuditSEO", title: "AuditSEO — Auditoria técnica de SEO", description: DESC, images: [{ url: `${SITE}/og.png`, width: 1200, height: 630, alt: "AuditSEO" }] },
+  twitter: { card: "summary_large_image", title: "AuditSEO — Auditoria técnica de SEO", description: DESC, images: [`${SITE}/og.png`] },
   robots: { index: true, follow: true },
 };
 
@@ -37,7 +38,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="pt-BR" className={inter.variable}>
       {css && <head><style dangerouslySetInnerHTML={{ __html: css }} /></head>}
-      <body className="font-sans antialiased">{children}<CookieConsent />        <ChatwootLoader />
+      <body className="font-sans antialiased">{children}<CookieConsent />        <ChatwootLoader /><DadosDoSite />
       </body>
     </html>
   );

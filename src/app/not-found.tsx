@@ -1,4 +1,16 @@
-import Link from 'next/link'
-export default function NotFound() {
-  return (<main className="grid min-h-screen place-items-center bg-[#07120b] px-6 text-center text-zinc-300"><div><p className="bg-gradient-to-br from-green-400 to-green-600 bg-clip-text text-7xl font-black text-transparent">404</p><h1 className="mt-4 text-2xl font-bold text-white">Página não encontrada</h1><p className="mt-2 text-zinc-400">A página que você procura não existe ou foi movida.</p><Link href="/" className="mt-8 inline-block rounded-lg bg-green-600 px-6 py-3 font-medium text-white transition-transform hover:scale-105">Voltar ao início</Link></div></main>)
+import type { Metadata } from 'next';
+import { PaginaNaoEncontrada } from '@/components/legal/documentos';
+import { ScEffects, ScHeader } from "@/components/landing/sc-header";
+import { ScFooter } from "@/components/landing/sc-footer";
+
+export const metadata: Metadata = { title: 'Página não encontrada', robots: { index: false, follow: true } };
+const PAGINAS: [string, string, string][] = [
+  ['/', 'Início', 'Auditoria de SEO grátis para um endereço'],
+  ['/#recursos', 'Recursos', 'O que a auditoria confere'],
+  ['/#precos', 'Planos', 'Preços por mês e por ano'],
+  ['/login', 'Entrar', 'Acesse o painel com a sua conta'],
+];
+
+export default function NaoEncontrada() {
+  return <div className="sc min-h-screen overflow-x-clip"><ScEffects /><ScHeader /><div className="h-24 bg-[#1F2537] sm:h-28" /><PaginaNaoEncontrada paginas={PAGINAS} /><ScFooter /></div>;
 }
