@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { stripe } from "@/lib/stripe";
+import { AVISO_PAGAMENTO, registrarAceite } from "@/lib/aceite-servidor";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -13,7 +14,8 @@ export async function POST(req: Request) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "não autenticado" }, { status: 401 });
 
-  const { plan_slug, cycle } = await req.json().catch(() => ({}));
+  const { plan_slug, cycle, aceite } = await req.json().catch(() => ({}));
+  if (aceite !== true) return NextResponse.json({ error: "Aceite os termos para continuar." }, { status: 400 });
   if (!plan_slug) return NextResponse.json({ error: "plan_slug obrigatório" }, { status: 400 });
 
   const admin = createAdminClient();
@@ -27,7 +29,9 @@ export async function POST(req: Request) {
   if (!priceId) return NextResponse.json({ error: "preço não configurado" }, { status: 400 });
 
   const mode = isLifetime ? "payment" : "subscription";
+  await registrarAceite(admin, user, `assinatura:${plan_slug}`);
   const session = await stripe.checkout.sessions.create({
+    custom_text: { submit: { message: isLifetime ? AVISO_PAGAMENTO.unico : AVISO_PAGAMENTO.assinatura } },
     mode,
     line_items: [{ price: priceId, quantity: 1 }],
     customer_email: user.email || undefined,

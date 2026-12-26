@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { resolveAccess } from "@/lib/plans";
 import { runAudit } from "@/lib/audit/engine";
+import { EnderecoRecusado } from "@/lib/audit/seguro";
+import { rateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -34,6 +36,13 @@ export async function POST(req: Request) {
   // GATING: limite mensal de auditorias (créditos avulsos permitem exceder)
   if (plan.limits.auditsPerMonth !== -1 && auditsUsed >= plan.limits.auditsPerMonth && credits <= 0) {
     return NextResponse.json({ error: `Limite de ${plan.limits.auditsPerMonth} auditorias/mês atingido no plano ${plan.name}. Faça upgrade ou compre créditos.`, upgrade: true }, { status: 402 });
+  }
+
+  if (!(await rateLimit(`audit:${user.id}`, 30, 3_600_000)).ok) return NextResponse.json({ error: "Muitas auditorias nesta hora. Volte daqui a pouco." }, { status: 429 });
+  // O domínio informado precisa ser da própria conta.
+  if (domainId) {
+    const { data: dono } = await admin.from("domains").select("id").eq("id", domainId).eq("user_id", user.id).maybeSingle();
+    if (!dono) return NextResponse.json({ error: "domínio não encontrado" }, { status: 404 });
   }
 
   // cria audit (running)
@@ -75,6 +84,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ auditId, ...result });
   } catch (e) {
     await admin.from("audits").update({ status: "error", error_message: e instanceof Error ? e.message : String(e) }).eq("id", auditId);
-    return NextResponse.json({ error: "falha ao rodar a auditoria", detail: e instanceof Error ? e.message : String(e) }, { status: 500 });
+    return NextResponse.json({ error: e instanceof EnderecoRecusado ? e.message : "falha ao rodar a auditoria" }, { status: e instanceof EnderecoRecusado ? 400 : 500 });
   }
 }

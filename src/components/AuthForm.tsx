@@ -11,6 +11,7 @@ import {
   type AuthField,
   type OrbitIcon,
 } from "@/components/ui/animated-auth";
+import { destinoSeguro } from "@/lib/destino";
 
 const ACCENT = "#14b8a6";
 
@@ -26,7 +27,7 @@ const ORBIT: OrbitIcon[] = [
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params.get("next") || "/app";
+  const next = destinoSeguro(params.get("next"), "/app");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
@@ -92,9 +93,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           <>
             {isRegister ? (
               <p>Já tem conta? <Link href="/login" className="font-semibold text-teal-400 hover:underline">Entrar</Link></p>
-            ) : (
-              
-            )}
+            ) : null}
             <p className="mt-3"><Link href="/" className="text-white/40 hover:text-white/70">← Voltar ao site</Link></p>
           </>
         }

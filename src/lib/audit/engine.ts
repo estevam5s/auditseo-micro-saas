@@ -5,6 +5,7 @@
 
 import * as cheerio from "cheerio";
 import { assertPublicUrl, isHostUnsafe } from "./ssrf-guard";
+import { buscarSeguro, lerTexto } from "./seguro";
 
 export type RuleStatus = "pass" | "warn" | "fail";
 export type Severity = "critical" | "high" | "medium" | "low" | "info";
@@ -105,19 +106,17 @@ function normalizeUrl(input: string): string {
 }
 
 async function fetchPage(url: string, ms = 15000): Promise<PageData> {
-  const redirectChain: { url: string; status: number }[] = [];
   const started = Date.now();
-  const res = await fetch(url, {
+  const { res, url: finalUrl, caminho: redirectChain } = await buscarSeguro(url, {
     signal: AbortSignal.timeout(ms),
-    redirect: "follow",
     headers: { "User-Agent": "AuditSEO-Bot/1.0 (+https://seo-micro-saas.vercel.app)" },
   });
   const responseTimeMs = Date.now() - started;
-  const html = await res.text();
+  const html = await lerTexto(res);
   const headers: Record<string, string> = {};
   res.headers.forEach((v, k) => (headers[k] = v));
   const $ = cheerio.load(html);
-  return { url, html, $, headers, status: res.status, responseTimeMs, finalUrl: res.url || url, redirectChain };
+  return { url, html, $, headers, status: res.status, responseTimeMs, finalUrl, redirectChain };
 }
 
 // ---- extração de dados da página ----
@@ -388,11 +387,11 @@ async function checkBroken(links: LinkStat[], limit: number): Promise<LinkStat[]
     try {
       // SSRF: nunca cheque links que apontem para hosts internos
       try { const h = new URL(l.href).hostname; if (isHostUnsafe(h)) { l.status = 0; return; } } catch { return; }
-      const r = await fetch(l.href, { method: "HEAD", signal: AbortSignal.timeout(8000), redirect: "follow" });
+      const { res: r } = await buscarSeguro(l.href, { method: "HEAD", signal: AbortSignal.timeout(8000) });
       l.status = r.status;
       // alguns servidores não suportam HEAD → tenta GET leve
       if (r.status === 405 || r.status === 501) {
-        const g = await fetch(l.href, { method: "GET", signal: AbortSignal.timeout(8000) });
+        const { res: g } = await buscarSeguro(l.href, { method: "GET", signal: AbortSignal.timeout(8000) });
         l.status = g.status;
       }
       if (l.status >= 400) { l.broken = true; broken.push(l); }

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { runAudit } from "@/lib/audit/engine";
+import { EnderecoRecusado } from "@/lib/audit/seguro";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -8,8 +10,9 @@ export const maxDuration = 45;
 // Auditoria pública gratuita (resumida) — a "ferramenta grátis" da landing.
 // Não persiste, não checa links quebrados (rápido) e retorna só o resumo + top findings.
 export async function POST(req: Request) {
+  if (!(await rateLimit(`preview:${clientIp(req)}`, 10, 3_600_000)).ok) return NextResponse.json({ error: "Você já fez várias auditorias nesta hora. Volte daqui a pouco." }, { status: 429 });
   const { url } = await req.json().catch(() => ({}));
-  if (!url || typeof url !== "string") return NextResponse.json({ error: "informe uma URL" }, { status: 400 });
+  if (!url || typeof url !== "string" || url.length > 2000) return NextResponse.json({ error: "informe uma URL" }, { status: 400 });
   try {
     const result = await runAudit({ url, checkBrokenLinks: false });
     const fails = result.results.filter((r) => r.status === "fail");
@@ -32,6 +35,8 @@ export async function POST(req: Request) {
       locked: true, // detalhes completos exigem conta
     });
   } catch (e) {
-    return NextResponse.json({ error: "não foi possível auditar essa URL", detail: e instanceof Error ? e.message : String(e) }, { status: 500 });
+    if (e instanceof EnderecoRecusado) return NextResponse.json({ error: e.message }, { status: 400 });
+    console.error("preview", e);
+    return NextResponse.json({ error: "não foi possível auditar essa URL" }, { status: 502 });
   }
 }

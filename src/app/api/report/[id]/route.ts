@@ -22,10 +22,11 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
   const { data: findings } = await admin.from("audit_findings").select("*").eq("audit_id", params.id).order("status");
   await admin.from("pdf_reports").insert({ audit_id: params.id, user_id: user.id, white_label: plan.limits.whiteLabel });
 
+  const escAttr = (s: string) => (/^https:\/\//i.test(s) ? s.replace(/[<>&"']/g, (c) => `&#${c.charCodeAt(0)};`) : "");
   const wl = plan.limits.whiteLabel;
-  const brandColor = (wl && profile?.wl_color) || "#22d3ee";
+  const brandColor = (wl && /^#[0-9a-f]{3,8}$/i.test(profile?.wl_color || "") && profile?.wl_color) || "#22d3ee";
   const brandName = wl && profile?.wl_logo_url ? "" : "AuditSEO";
-  const logo = wl && profile?.wl_logo_url ? `<img src="${profile.wl_logo_url}" style="height:38px"/>` : `<strong style="font-size:20px">AuditSEO</strong>`;
+  const logo = wl && profile?.wl_logo_url ? `<img src="${escAttr(profile.wl_logo_url)}" alt="" style="height:38px"/>` : `<strong style="font-size:20px">AuditSEO</strong>`;
   const cats = (audit.categories as any[]) || [];
   const meta = (audit.meta as any) || {};
   const links = (audit.links as any) || {};

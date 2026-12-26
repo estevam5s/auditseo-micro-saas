@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { SIGNUP_ENABLED } from "@/lib/signup";
+import { destinoSeguro } from "@/lib/destino";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,7 @@ const NEW_ACCOUNT_WINDOW_MS = 2 * 60 * 1000;
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") || "/app";
+  const next = destinoSeguro(searchParams.get("next"), "/app");
   if (code) {
     const supabase = createClient();
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);

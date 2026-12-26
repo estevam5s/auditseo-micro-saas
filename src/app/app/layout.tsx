@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { resolveAccess } from "@/lib/plans";
 import { AppSidebar } from "./_app-sidebar";
+import { ehAdmin } from "@/lib/papel";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const { data: profile } = await supabase.from("profiles").select("role, plan_slug, full_name, email, trial_ends_at").eq("id", user.id).maybeSingle();
   const { data: sub } = await supabase.from("subscriptions").select("status, plan_slug").eq("user_id", user.id).order("updated_at", { ascending: false }).maybeSingle();
   const access = resolveAccess(profile, sub);
-  const isAdmin = profile?.role === "admin" || user.email === process.env.ADMIN_EMAIL;
+  const isAdmin = ehAdmin(user, profile?.role);
   const trialLabel =
     access.trialing && access.trialEndsAt
       ? `Trial até ${new Date(access.trialEndsAt).toLocaleDateString("pt-BR")}`

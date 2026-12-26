@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ehAdmin } from "@/lib/papel";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 export const dynamic = "force-dynamic";
 const NUM = ["logo_site_px", "logo_login_px", "logo_dashboard_px", "logo_admin_px", "logo_stripe_px", "favicon_px"];
@@ -7,9 +8,8 @@ async function isAdmin() {
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return false;
-  if (user.email === process.env.ADMIN_EMAIL) return true;
   const { data: p } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
-  return p?.role === "admin";
+  return ehAdmin(user, p?.role);
 }
 export async function GET() {
   if (!(await isAdmin())) return NextResponse.json({ error: "forbidden" }, { status: 403 });

@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import AuthExperience from "@/components/auth-experience";
 import { SIGNUP_ENABLED, SIGNUP_DISABLED_MSG } from "@/lib/signup";
+import { destinoSeguro } from "@/lib/destino";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +18,7 @@ export default function LoginPage() {
 function Inner() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params.get("next") || "/app";
+  const next = destinoSeguro(params.get("next"), "/app");
   const supabase = createClient();
   const [mode, setMode] = useState<"login" | "register">(SIGNUP_ENABLED && params.get("mode") === "signup" ? "register" : "login");
   useEffect(() => { if (SIGNUP_ENABLED && params.get("mode") === "signup") setMode("register"); }, [params]);

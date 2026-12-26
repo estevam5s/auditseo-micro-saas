@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { Check, Loader2, CreditCard, RotateCcw, XCircle } from "lucide-react";
 import { PLANS } from "@/lib/plans";
 import { money } from "@/lib/format";
+import { pedirAceite } from "@/lib/aceite";
+import { MeusDados } from "@/components/meus-dados";
 
 export function BillingClient({ currentSlug, credits, access, sub }: {
   currentSlug: string; credits: number;
@@ -16,10 +18,11 @@ export function BillingClient({ currentSlug, credits, access, sub }: {
   const [msg, setMsg] = useState("");
 
   async function checkout(slug: string) {
-    setBusy(slug);
     const plan = PLANS.find((p) => p.slug === slug)!;
     const cycle = plan.lifetime ? "lifetime" : yearly ? "yearly" : "monthly";
-    const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan_slug: slug, cycle }) });
+    if (!(await pedirAceite(cycle === "lifetime" ? "unico" : cycle === "yearly" ? "anual" : "mensal"))) return;
+    setBusy(slug);
+    const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan_slug: slug, cycle, aceite: true }) });
     const j = await r.json(); setBusy("");
     if (j.url) window.location.href = j.url; else setMsg(j.error || "erro");
   }
@@ -82,6 +85,7 @@ export function BillingClient({ currentSlug, credits, access, sub }: {
           );
         })}
       </div>
+      <MeusDados reembolso={false} />
     </div>
   );
 }

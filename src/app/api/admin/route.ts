@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ehAdmin } from "@/lib/papel";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +10,7 @@ async function assertAdmin() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { error: "não autenticado", status: 401 as const };
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
-  if (profile?.role !== "admin" && user.email !== process.env.ADMIN_EMAIL) return { error: "acesso negado", status: 403 as const };
+  if (!ehAdmin(user, profile?.role)) return { error: "acesso negado", status: 403 as const };
   return { user };
 }
 

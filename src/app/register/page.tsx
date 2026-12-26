@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 
-// Cadastro fechado: quem chega aqui vai para o login.
+// Cadastro fechado: o endereço não existe.
 export default function RegisterPage() {
-  redirect("/login");
+  notFound();
 }

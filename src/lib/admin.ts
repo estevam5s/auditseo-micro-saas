@@ -1,5 +1,6 @@
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import { ehAdmin } from "@/lib/papel";
 import { PLANS } from "@/lib/plans";
 
 export async function requireAdmin() {
@@ -7,7 +8,7 @@ export async function requireAdmin() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
-  const isAdmin = profile?.role === "admin" || user.email === process.env.ADMIN_EMAIL;
+  const isAdmin = ehAdmin(user, profile?.role);
   if (!isAdmin) redirect("/app");
   return user;
 }
