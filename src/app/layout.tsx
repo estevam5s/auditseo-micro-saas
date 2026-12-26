@@ -4,7 +4,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-import ChatwootLoader from "./ChatwootLoader";
+import ChatSistema from "@/components/ChatSistema";
 import { DadosDoSite } from "@/components/legal/dados-do-site";
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -38,7 +38,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="pt-BR" className={inter.variable}>
       {css && <head><style dangerouslySetInnerHTML={{ __html: css }} /></head>}
-      <body className="font-sans antialiased">{children}<CookieConsent />        <ChatwootLoader /><DadosDoSite />
+      <body className="font-sans antialiased">{children}<CookieConsent /><ChatSistema /><DadosDoSite />
       </body>
     </html>
   );

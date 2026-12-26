@@ -92,7 +92,7 @@ export const LEGAL: DocLegal[] = [
         ],
         l: [
           "Auditoria grátis: o endereço auditado e o IP de quem pede, para limitar abuso.",
-          "Conversa do chat: o que você escrever, para responder e retomar o assunto.",
+          "Conversa do chat: o que você escrever, os arquivos que mandar e o e-mail, se você deixar, para responder e retomar o assunto.",
           "Registro técnico do servidor: IP, horário e endereço pedido, para segurança e para resolver defeitos."
         ]
       },
