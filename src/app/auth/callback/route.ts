@@ -27,6 +27,8 @@ export async function GET(request: Request) {
       }
       return NextResponse.redirect(`${origin}/login?error=signup_disabled`);
     }
+    if (!error) return NextResponse.redirect(`${origin}${next}`);
   }
-  return NextResponse.redirect(`${origin}${next}`);
+  // Link de recuperar senha vencido ou aberto em outro navegador: volta para pedir outro.
+  return NextResponse.redirect(`${origin}${next.startsWith("/reset-password") ? "/reset-password?erro=link" : "/login?error=auth_callback"}`);
 }
