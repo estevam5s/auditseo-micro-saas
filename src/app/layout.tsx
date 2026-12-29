@@ -1,3 +1,4 @@
+import Abertura from '@/components/abertura';
 import type { Metadata } from "next";
 import { CookieConsent } from "@/components/cookie-consent";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -38,7 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="pt-BR" className={inter.variable}>
       {css && <head><style dangerouslySetInnerHTML={{ __html: css }} /></head>}
-      <body className="font-sans antialiased">{children}<CookieConsent /><ChatSistema /><DadosDoSite />
+      <body className="font-sans antialiased"><Abertura />{children}<CookieConsent /><ChatSistema /><DadosDoSite />
       </body>
     </html>
   );
