@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 const NUM = ["logo_site_px", "logo_login_px", "logo_dashboard_px", "logo_admin_px", "logo_stripe_px", "favicon_px"];
 const TXT = ["company_name", "company_email", "company_phone", "company_address", "company_cnpj"];
 async function isAdmin() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return false;
   const { data: p } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();

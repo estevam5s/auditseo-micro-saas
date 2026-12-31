@@ -13,7 +13,7 @@ export async function GET(request: Request) {
   const code = searchParams.get("code");
   const next = destinoSeguro(searchParams.get("next"), "/app");
   if (code) {
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     const user = data?.user;
     // Cadastro fechado: o Supabase cria a conta no 1º login com Google. Se ela acabou de nascer, desfaz.

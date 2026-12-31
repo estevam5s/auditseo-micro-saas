@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 
 // Gestão de assinatura: cancelar/reativar/cancelar conta (feedback)/reembolso ≤7d.
 export async function POST(req: Request) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "não autenticado" }, { status: 401 });
 

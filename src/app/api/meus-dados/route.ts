@@ -26,7 +26,7 @@ const ASSUNTO: Record<string, string> = {
 };
 
 export async function GET(req: Request) {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!user) return NextResponse.json({ error: "Entre na sua conta." }, { status: 401 });
   if (!(await rateLimit(`dados:${user.id}`, 5, 3_600_000)).ok) return NextResponse.json({ error: "Muitos pedidos. Tente de novo em uma hora." }, { status: 429 });
   const db = createAdminClient();
@@ -46,7 +46,7 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const { data: { user } } = await createClient().auth.getUser();
+  const { data: { user } } = await (await createClient()).auth.getUser();
   if (!user) return NextResponse.json({ error: "Entre na sua conta." }, { status: 401 });
   if (!(await rateLimit(`pedido:${user.id}`, 5, 86_400_000)).ok || !(await rateLimit(`pedido:${clientIp(req)}`, 20, 86_400_000)).ok)
     return NextResponse.json({ error: "Você já enviou vários pedidos hoje. Já vamos responder." }, { status: 429 });

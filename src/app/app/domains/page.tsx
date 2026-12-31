@@ -5,7 +5,7 @@ import { DomainsClient } from "./client";
 export const dynamic = "force-dynamic";
 
 export default async function DomainsPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const { data: profile } = await supabase.from("profiles").select("plan_slug, role, trial_ends_at").eq("id", user!.id).maybeSingle();
   const { data: sub } = await supabase.from("subscriptions").select("status, plan_slug").eq("user_id", user!.id).order("updated_at", { ascending: false }).maybeSingle();

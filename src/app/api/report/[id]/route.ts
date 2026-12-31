@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 
 // Gera um relatório HTML profissional (print-to-PDF). White-label no Pro+ (logo + cor da agência).
 export async function GET(_req: Request, { params }: { params: { id: string } }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return new Response("não autenticado", { status: 401 });
 

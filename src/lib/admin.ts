@@ -4,7 +4,7 @@ import { ehAdmin } from "@/lib/papel";
 import { PLANS } from "@/lib/plans";
 
 export async function requireAdmin() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();

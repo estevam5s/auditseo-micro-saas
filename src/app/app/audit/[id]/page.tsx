@@ -9,7 +9,7 @@ import { ArrowLeft, FileDown, Link2, ImageOff, ExternalLink } from "lucide-react
 export const dynamic = "force-dynamic";
 
 export default async function AuditDetail({ params }: { params: { id: string } }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const { data: audit } = await supabase.from("audits").select("*").eq("id", params.id).eq("user_id", user!.id).maybeSingle();
   if (!audit) notFound();

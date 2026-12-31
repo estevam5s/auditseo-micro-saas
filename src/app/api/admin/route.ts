@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 async function assertAdmin() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { error: "não autenticado", status: 401 as const };
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();

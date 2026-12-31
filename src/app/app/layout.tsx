@@ -8,7 +8,7 @@ import { ehAdmin } from "@/lib/papel";
 export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
   const { data: profile } = await supabase.from("profiles").select("role, plan_slug, full_name, email, trial_ends_at").eq("id", user.id).maybeSingle();

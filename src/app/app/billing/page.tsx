@@ -5,7 +5,7 @@ import { BillingClient } from "./client";
 export const dynamic = "force-dynamic";
 
 export default async function BillingPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const { data: profile } = await supabase.from("profiles").select("plan_slug, role, trial_ends_at, credits").eq("id", user!.id).maybeSingle();
   const { data: sub } = await supabase.from("subscriptions").select("*").eq("user_id", user!.id).order("updated_at", { ascending: false }).maybeSingle();

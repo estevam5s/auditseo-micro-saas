@@ -5,7 +5,7 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 export const dynamic = "force-dynamic";
 const TYPES = new Set(["sugestao", "critica", "elogio", "bug", "outro"]);
 async function isAdmin() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return false;
   const { data: p } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();

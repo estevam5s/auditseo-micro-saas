@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://seo-micro-saas.vercel.app";
 
 export async function POST() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "não autenticado" }, { status: 401 });
 
