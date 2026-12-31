@@ -8,12 +8,13 @@ import { ArrowLeft, FileDown, Link2, ImageOff, ExternalLink } from "lucide-react
 
 export const dynamic = "force-dynamic";
 
-export default async function AuditDetail({ params }: { params: { id: string } }) {
+export default async function AuditDetail({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const { data: audit } = await supabase.from("audits").select("*").eq("id", params.id).eq("user_id", user!.id).maybeSingle();
+  const { data: audit } = await supabase.from("audits").select("*").eq("id", id).eq("user_id", user!.id).maybeSingle();
   if (!audit) notFound();
-  const { data: findings } = await supabase.from("audit_findings").select("*").eq("audit_id", params.id).order("status");
+  const { data: findings } = await supabase.from("audit_findings").select("*").eq("audit_id", id).order("status");
   const { data: profile } = await supabase.from("profiles").select("plan_slug, role, trial_ends_at").eq("id", user!.id).maybeSingle();
   const { data: sub } = await supabase.from("subscriptions").select("status, plan_slug").eq("user_id", user!.id).order("updated_at", { ascending: false }).maybeSingle();
   const plan = resolveAccess(profile, sub).plan;

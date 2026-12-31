@@ -6,21 +6,22 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 // Gera um relatório HTML profissional (print-to-PDF). White-label no Pro+ (logo + cor da agência).
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return new Response("não autenticado", { status: 401 });
 
   const admin = createAdminClient();
-  const { data: audit } = await admin.from("audits").select("*").eq("id", params.id).eq("user_id", user.id).maybeSingle();
+  const { data: audit } = await admin.from("audits").select("*").eq("id", id).eq("user_id", user.id).maybeSingle();
   if (!audit) return new Response("não encontrado", { status: 404 });
   const { data: profile } = await admin.from("profiles").select("plan_slug, role, trial_ends_at, wl_logo_url, wl_color, full_name").eq("id", user.id).maybeSingle();
   const { data: sub } = await admin.from("subscriptions").select("status, plan_slug").eq("user_id", user.id).order("updated_at", { ascending: false }).maybeSingle();
   const plan = resolveAccess(profile, sub).plan;
   if (!plan.limits.pdf) return new Response("Recurso disponível no plano Starter+.", { status: 402 });
 
-  const { data: findings } = await admin.from("audit_findings").select("*").eq("audit_id", params.id).order("status");
-  await admin.from("pdf_reports").insert({ audit_id: params.id, user_id: user.id, white_label: plan.limits.whiteLabel });
+  const { data: findings } = await admin.from("audit_findings").select("*").eq("audit_id", id).order("status");
+  await admin.from("pdf_reports").insert({ audit_id: id, user_id: user.id, white_label: plan.limits.whiteLabel });
 
   const escAttr = (s: string) => (/^https:\/\//i.test(s) ? s.replace(/[<>&"']/g, (c) => `&#${c.charCodeAt(0)};`) : "");
   const wl = plan.limits.whiteLabel;
